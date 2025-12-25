@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a472a 0%, #2d5a3d 50%, #1a472a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: fixed;
+            color: white;
+            font-size: 1.5em;
+            opacity: 0.8;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotateZ(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+            max-width: 1000px;
+            overflow-y: auto;
+            max-height: 95vh;
+        }
+
+        .container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .container::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        .container::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        h1 {
+            color: #ff6b6b;
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .gift {
+            width: 160px;
+            height: 160px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8787 100%);
+            margin: 40px auto 20px;
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .gift:hover {
+            transform: scale(1.12) rotateY(10deg);
+            box-shadow: 0 20px 50px rgba(255, 107, 107, 0.5);
+        }
+
+        .gift-ribbon {
+            position: absolute;
+            background: #ffd700;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 100%;
+            border-radius: 15px;
+        }
+
+        .gift-ribbon-horizontal {
+            position: absolute;
+            background: #ffd700;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            width: 100%;
+            height: 30px;
+            border-radius: 15px;
+        }
+
+        .gift-bow {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: #ffd700;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 50%;
+            box-shadow:
+                -30px 15px 0 -10px #ffd700,
+                30px 15px 0 -10px #ffd700;
+        }
+
+        .message {
+            color: #fff;
+            font-size: 1.8em;
+            margin-top: 30px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .gift-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .click-text {
+            color: #ffd700;
+            font-size: 1.1em;
+            margin-top: 15px;
+            margin-bottom: 30px;
+            animation: blink 1.5s infinite;
+            font-weight: bold;
+        }
+
+        @keyframes blink {
+
+            0%,
+            50%,
+            100% {
+                opacity: 1;
+            }
+
+            25%,
+            75% {
+                opacity: 0.5;
+            }
+        }
+
+        .gift-inside {
+            display: none;
+            color: white;
+            font-size: 2.5em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-top: 30px;
+        }
+
+        .gift.opened .gift-inside {
+            display: block;
+            animation: popup 0.6s ease-out;
+        }
+
+        @keyframes popup {
+            0% {
+                opacity: 0;
+                transform: scale(0);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+
+
+        .cards-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        .greeting-card {
+            width: 150px;
+            height: 190px;
+            background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+            cursor: pointer;
+            border-radius: 12px;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+            border: 3px solid;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .greeting-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .greeting-card.card1 {
+            border-color: #ff6b6b;
+        }
+
+        .greeting-card.card2 {
+            border-color: #ffd700;
+        }
+
+        .greeting-card.card3 {
+            border-color: #00a651;
+        }
+
+        .greeting-card.card4 {
+            border-color: #4dd0e1;
+        }
+
+        .card-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            transition: opacity 0.6s;
+        }
+
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 15px;
+            opacity: 0;
+            transition: opacity 0.6s;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: white;
+        }
+
+        .greeting-card.card1 .card-back {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8787 100%);
+        }
+
+        .greeting-card.card2 .card-back {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #333;
+        }
+
+        .greeting-card.card3 .card-back {
+            background: linear-gradient(135deg, #00a651 0%, #4caf50 100%);
+        }
+
+        .greeting-card.card4 .card-back {
+            background: linear-gradient(135deg, #4dd0e1 0%, #80deea 100%);
+        }
+
+        .greeting-card.opened .card-front {
+            opacity: 0;
+        }
+
+        .greeting-card.opened .card-back {
+            opacity: 1;
+        }
+
+        /* Boyfriend Card Styles */
+        .boyfriend-box {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+            margin: 40px auto 20px;
+            border-radius: 15px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 15px 40px rgba(255, 20, 147, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5em;
+            overflow: hidden;
+        }
+
+        .boyfriend-box:hover {
+            transform: scale(1.12);
+            box-shadow: 0 20px 50px rgba(255, 20, 147, 0.7);
+        }
+
+        .boyfriend-box-label {
+            color: #ff1493;
+            font-size: 1.1em;
+            margin-top: 15px;
+            margin-bottom: 30px;
+            animation: blink 1.5s infinite;
+            font-weight: bold;
+        }
+
+        .boyfriend-card {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 400px;
+            height: 500px;
+            background: linear-gradient(135deg, #ffe0e6 0%, #fff0f5 100%);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            z-index: 100;
+            transition: transform 0.6s ease-out;
+            border: 3px solid #ff1493;
+            overflow-y: auto;
+        }
+
+        .boyfriend-card.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .boyfriend-card-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: #ff1493;
+            background: none;
+            border: none;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .boyfriend-card-close:hover {
+            transform: scale(1.2);
+        }
+
+        .boyfriend-card h2 {
+            color: #ff1493;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .boyfriend-card-content {
+            font-size: 1.3em;
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .boyfriend-card-emoji {
+            font-size: 3em;
+            margin: 20px 0;
+        }
+
+        .boyfriend-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 99;
+        }
+
+        .boyfriend-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            animation: confetti-fall 3s forwards;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotateZ(360deg);
+                opacity: 0;
+            }
+        }
+
+        .christmas-lights {
+            margin: 20px 0;
+        }
+
+        .light {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin: 0 5px;
+            animation: twinkle 0.6s infinite;
+        }
+
+        .light:nth-child(1) {
+            background: #ff0000;
+            animation-delay: 0s;
+        }
+
+        .light:nth-child(2) {
+            background: #00ff00;
+            animation-delay: 0.2s;
+        }
+
+        .light:nth-child(3) {
+            background: #ffff00;
+            animation-delay: 0.4s;
+        }
+
+        .light:nth-child(4) {
+            background: #ff0000;
+            animation-delay: 0.6s;
+        }
+
+        .light:nth-child(5) {
+            background: #00ff00;
+            animation-delay: 0.8s;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎄 Merry Christmas! 🎄</h1>
+
+        <div class="christmas-lights">
+            <div class="light"></div>
+            <div class="light"></div>
+            <div class="light"></div>
+            <div class="light"></div>
+            <div class="light"></div>
+        </div>
+
+        <div class="gift" id="giftBox">
+            <div class="gift-ribbon-horizontal"></div>
+            <div class="gift-ribbon"></div>
+            <div class="gift-bow"></div>
+            <div class="gift-text">🎁</div>
+        </div>
+
+        <div class="click-text">Click the gift to open!</div>
+
+        <div class="gift-inside" id="giftMessage">
+            ✨ Happy Merry Christmas! ✨
+        </div>
+
+        <div class="cards-container">
+            <div class="greeting-card card1" id="card1">
+                <div class="card-front">🎄</div>
+                <div class="card-back">Merry Christmas! Wishing joy & peace</div>
+            </div>
+
+            <div class="greeting-card card2" id="card2">
+                <div class="card-front">⛄</div>
+                <div class="card-back">Merry Christmas! Happy holidays ahead!</div>
+            </div>
+
+            <div class="greeting-card card3" id="card3">
+                <div class="card-front">🎅</div>
+                <div class="card-back">Merry Christmas! All the best to you</div>
+            </div>
+
+            <div class="greeting-card card4" id="card4">
+                <div class="card-front">❄️</div>
+                <div class="card-back">Merry Christmas! Love & warmth always</div>
+            </div>
+        </div>
+
+        <!-- Boyfriend Card Section -->
+        <div class="boyfriend-box" id="boyfriendBox">
+            ❤️
+        </div>
+
+        <div class="boyfriend-box-label">Click the heart for you! 💕</div>
+
+        <div class="message" id="mainMessage">
+            May your Christmas be filled with love and warmth! 🎅
+        </div>
+    </div>
+
+    <!-- Boyfriend Greeting Card Modal -->
+    <div class="boyfriend-overlay" id="boyfriendOverlay"></div>
+    <div class="boyfriend-card" id="boyfriendCard">
+        <button class="boyfriend-card-close" id="closeCard">&times;</button>
+        <h2>Merry Christmas Baby! 🎄</h2>
+        <div class="boyfriend-card-emoji">💕✨❤️</div>
+        <div class="boyfriend-card-content">
+            <p>My love, on this special Christmas day,<br>
+                I want to say how grateful I am<br>
+                for having you in my life.</p>
+            <p>You make every day feel like Christmas<br>
+                with your love, warmth, and joy.</p>
+            <p>Wishing you the happiest of holidays<br>
+                filled with endless love and happiness.</p>
+            <p style="margin-top: 20px; font-weight: bold;">Forever with you,<br>
+                With all my heart ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        // Create snowflakes
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.textContent = '❄';
+            snowflake.classList.add('snowflake');
+            snowflake.style.left = Math.random() * 100 + '%';
+            snowflake.style.animationDuration = Math.random() * 3 + 5 + 's';
+            document.body.appendChild(snowflake);
+
+            setTimeout(() => {
+                snowflake.remove();
+            }, 8000);
+        }
+
+        // Create snowflakes every 300ms
+        setInterval(createSnowflake, 300);
+
+        // Gift box click handler
+        const giftBox = document.getElementById('giftBox');
+        giftBox.addEventListener('click', function () {
+            if (!this.classList.contains('opened')) {
+                this.classList.add('opened');
+                createConfetti();
+                playChristmasSound();
+            }
+        });
+
+        // Greeting cards click handlers
+        const cards = ['card1', 'card2', 'card3', 'card4'];
+        cards.forEach(cardId => {
+            const card = document.getElementById(cardId);
+            card.addEventListener('click', function () {
+                if (!this.classList.contains('opened')) {
+                    this.classList.add('opened');
+                    createConfetti();
+                    playChristmasSound();
+                }
+            });
+        });
+
+        // Boyfriend card handlers
+        const boyfriendBox = document.getElementById('boyfriendBox');
+        const boyfriendCard = document.getElementById('boyfriendCard');
+        const boyfriendOverlay = document.getElementById('boyfriendOverlay');
+        const closeCard = document.getElementById('closeCard');
+
+        boyfriendBox.addEventListener('click', function () {
+            boyfriendCard.classList.add('show');
+            boyfriendOverlay.classList.add('show');
+            createConfetti();
+            playChristmasSound();
+        });
+
+        closeCard.addEventListener('click', function () {
+            boyfriendCard.classList.remove('show');
+            boyfriendOverlay.classList.remove('show');
+        });
+
+        boyfriendOverlay.addEventListener('click', function () {
+            boyfriendCard.classList.remove('show');
+            boyfriendOverlay.classList.remove('show');
+        });
+
+        // Create confetti when gift is opened
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#ffd700', '#00ff00', '#00bfff'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '50%';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = Math.random() * 2 + 2 + 's';
+                document.body.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, 4000);
+            }
+        }
+
+        // Simple sound effect (using Web Audio API)
+        function playChristmasSound() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            // Play a cheerful melody
+            const notes = [523.25, 587.33, 659.25, 523.25];
+            let currentTime = audioContext.currentTime;
+
+            notes.forEach((frequency, index) => {
+                oscillator.frequency.setTargetAtTime(frequency, currentTime + index * 0.2, 0.1);
+            });
+
+            gainNode.gain.setTargetAtTime(0.3, audioContext.currentTime, 0.01);
+            gainNode.gain.setTargetAtTime(0, audioContext.currentTime + 1, 0.1);
+
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 1);
+        }
+    </script>
+</body>
+
+</html>
